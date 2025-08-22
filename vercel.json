@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/coze/chat.js": {
+      "maxDuration": 30
+    },
+    "api/coze/retrieve.js": {
+      "maxDuration": 30
+    },
+    "api/coze/message-list.js": {
+      "maxDuration": 30
+    },
+    "api/falai/generate.js": {
+      "maxDuration": 60
+    },
+    "api/youdao/translate.js": {
+      "maxDuration": 30
+    }
+  }
+} 

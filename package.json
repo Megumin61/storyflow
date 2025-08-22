@@ -36,7 +36,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "coze-api": "node src/services/cozeAPI.js",
-    "test-coze": "node test-coze-api.js"
+    "test-coze": "node test-coze-api.js",
+    "vercel-build": "npm run build"
   },
   "eslintConfig": {
     "extends": [
