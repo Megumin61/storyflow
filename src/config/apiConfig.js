@@ -10,7 +10,7 @@ const isVercel = process.env.VERCEL === '1';
 const getApiBaseUrl = () => {
   if (isDevelopment) {
     // 开发环境：使用独立的API服务器
-    return 'http://localhost:3001';
+    return 'http://localhost:3003';
   } else {
     // 生产环境：使用相对路径，Vercel会自动路由到API函数
     return '';

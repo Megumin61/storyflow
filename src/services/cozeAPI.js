@@ -18,7 +18,7 @@ const app = express();
 
 // 添加CORS支持
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001'], // 允许React开发服务器访问
+  origin: ['http://localhost:3000', 'http://localhost:3003'], // 允许React开发服务器访问
   credentials: true
 }));
 

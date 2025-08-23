@@ -23,7 +23,7 @@ module.exports = {
     port: process.env.PORT || 3003,
     host: '0.0.0.0',
     cors: {
-      origins: ['http://localhost:3000', 'http://localhost:3001'],
+      origins: ['http://localhost:3000', 'http://localhost:3003'],
       credentials: true
     }
   },

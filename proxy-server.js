@@ -3,7 +3,7 @@ const cors = require('cors');
 const { createProxyMiddleware } = require('http-proxy-middleware');
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3003;
 
 // 启用CORS
 app.use(cors({
@@ -118,7 +118,7 @@ app.get('/health', (req, res) => {
 app.listen(PORT, () => {
   console.log(`🚀 代理服务器运行在 http://localhost:${PORT}`);
   console.log('🔗 代理Coze API请求到 https://api.coze.cn');
-  console.log('📝 前端应用应该使用 http://localhost:3001/api/coze/chat 作为API端点');
+  console.log(`📝 前端应用应该使用 http://localhost:${PORT}/api/coze/chat 作为API端点`);
   console.log('⏱️  超时设置: 120秒请求超时, 60秒连接超时');
 });
 
