@@ -1,7 +1,8 @@
 import axios from 'axios';
+import API_CONFIG from '../config/apiConfig';
 
 // 配置
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
+const COZE_API_BASE = API_CONFIG.BASE_URL;
 const VISUAL_PROMPT_BOT_ID = '7526396752845963291'; // 画面提示词生成bot ID
 
 /**
@@ -71,7 +72,7 @@ export const generateVisualPrompt = async (visualPromptData) => {
     console.log('  - bubbles:', structuredData.bubbles);
     
     // 调用画面提示词生成bot
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, requestData);
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, requestData);
     
     console.log('📋 画面提示词生成bot API初始响应:', response.data);
     
@@ -132,7 +133,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
       console.log(`⏳ 第 ${attempt} 次尝试获取结果...`);
       
       // 调用retrieve API获取对话详情
-      const retrieveResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/retrieve`, {
+      const retrieveResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: { chat_id: chatId, conversation_id: conversationId }
       });
       
@@ -145,9 +146,9 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
           console.log('✅ 任务完成，获取消息列表');
           
           // 获取消息列表
-          const messageResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/message/list`, {
-            params: { conversation_id: conversationId, chat_id: chatId }
-          });
+                  const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
+          params: { conversation_id: conversationId, chat_id: chatId }
+        });
           
           if (messageResponse.data.code === 0 && messageResponse.data.data) {
             // 找到答案消息

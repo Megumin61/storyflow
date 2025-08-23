@@ -20,20 +20,26 @@
     }
   ],
   "functions": {
-    "api/coze/chat.js": {
-      "maxDuration": 30
-    },
-    "api/coze/retrieve.js": {
-      "maxDuration": 30
-    },
-    "api/coze/message-list.js": {
-      "maxDuration": 30
-    },
-    "api/falai/generate.js": {
-      "maxDuration": 60
-    },
-    "api/youdao/translate.js": {
-      "maxDuration": 30
+    "api/**/*.js": {
+      "runtime": "nodejs18.x"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/coze/chat/retrieve",
+      "destination": "/api/coze/retrieve"
+    },
+    {
+      "source": "/api/coze/chat/message/list",
+      "destination": "/api/coze/message-list"
+    },
+    {
+      "source": "/api/coze/health",
+      "destination": "/api/coze/health"
+    },
+    {
+      "source": "/api/coze/chat",
+      "destination": "/api/coze/chat"
+    }
+  ]
 } 

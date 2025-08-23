@@ -1,6 +1,7 @@
 import axios from 'axios';
+import API_CONFIG from '../config/apiConfig';
 
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
+const COZE_API_BASE = API_CONFIG.BASE_URL;
 
 /**
  * 将故事脚本拆分成5个分镜节点
@@ -19,7 +20,7 @@ export const generateStoryFrames = async (storyData) => {
     console.log('📤 发送到第三个bot的数据:', requestData);
     
     // 调用第三个bot (7540134398662967296)
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, {
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, {
       user_id: `story_to_frames_user_${Date.now()}`,
       query: storyData.content, // 直接传递故事内容
       stream: false,
@@ -85,7 +86,7 @@ async function waitForTaskCompletion(chatId, conversationId, maxAttempts = 30) {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // 检查状态
-      const statusResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/retrieve`, {
+      const statusResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: { chat_id: chatId, conversation_id: conversationId }
       });
       
@@ -97,7 +98,7 @@ async function waitForTaskCompletion(chatId, conversationId, maxAttempts = 30) {
           console.log('✅ 任务完成，获取消息列表');
           
           // 获取消息列表
-          const messageResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/message/list`, {
+          const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
             params: { conversation_id: conversationId, chat_id: chatId }
           });
           

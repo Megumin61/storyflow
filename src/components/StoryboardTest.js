@@ -191,22 +191,33 @@ const calculateDynamicGap = (currentNode, currentIndex, allNodes) => {
   // 分镜节点与探索节点之间的间距
   else if (!isCurrentExploration && isNextExploration) {
     // 当前是分镜节点，下一个是探索节点
-    // 增加间距避免重合
+    // 使用固定间距，确保探索节点状态变化时不影响间距
     gap = 80;
   }
   // 探索节点与分镜节点之间的间距
   else if (isCurrentExploration && !isNextExploration) {
     // 当前是探索节点，下一个是分镜节点
-    // 增加间距避免重合，特别是当探索节点展开时
-    gap = 100;
+    // 使用固定间距，确保探索节点状态变化时不影响间距
+    gap = 80;
   }
   // 探索节点之间的间距
   else if (isCurrentExploration && isNextExploration) {
-    // 两个都是探索节点
+    // 两个都是探索节点，使用固定间距
     gap = 60;
   }
   
-
+  // 调试日志：探索节点间距计算
+  if (isCurrentExploration || isNextExploration) {
+    console.log('🔧 探索节点间距计算:', {
+      currentId: currentNode.id,
+      currentType: currentNode.type,
+      currentWidth: getNodeDisplayWidth(currentNode),
+      nextId: nextNode?.id,
+      nextType: nextNode?.type,
+      nextWidth: nextNode ? getNodeDisplayWidth(nextNode) : 'N/A',
+      calculatedGap: gap
+    });
+  }
   
   return gap;
 };
@@ -302,13 +313,25 @@ const layoutTree = (storyModel, selectedFrameId, getNodeById, getBranchById, upd
 
       // 第二步：计算当前节点的基础宽度（不包括面板）
       const nodeWidth = getNodeDisplayWidth(node); // 使用显示宽度，避免展开时影响布局
-      // 动态计算间距：根据节点状态调整间距
-      const dynamicGap = calculateDynamicGap(node, index, branchNodes);
       
       // 第三步：计算下一个节点的起始位置
-      // 关键：下一个节点的起始位置 = 当前节点的起始位置 + 当前节点的显示宽度 + 间距
-      // 这样确保节点展开时不影响后续节点的位置
-      const nextNodeStartX = node.pos.x + nodeWidth + dynamicGap;
+      // 关键：下一个节点的起始位置 = 当前节点的起始位置 + 当前节点的显示宽度 + 固定间距
+      // 使用固定间距确保探索节点状态变化时不影响后续节点的位置
+      const nextNode = branchNodes[index + 1];
+      const isCurrentExploration = node.type === NODE_TYPES.EXPLORATION || node.explorationData?.isExplorationNode;
+      const isNextExploration = nextNode?.type === NODE_TYPES.EXPLORATION || nextNode?.explorationData?.isExplorationNode;
+      
+      // 根据节点类型确定固定间距
+      let fixedGap;
+      if (isCurrentExploration && isNextExploration) {
+        fixedGap = 60; // 两个探索节点之间
+      } else if (isCurrentExploration || isNextExploration) {
+        fixedGap = 80; // 探索节点与分镜节点之间
+      } else {
+        fixedGap = 50; // 两个分镜节点之间
+      }
+      
+      const nextNodeStartX = node.pos.x + nodeWidth + fixedGap;
 
       // 第四步：更新currentX，使其成为下一个节点的起始位置
       currentX = nextNodeStartX;
@@ -327,8 +350,8 @@ const layoutTree = (storyModel, selectedFrameId, getNodeById, getBranchById, upd
       if (explorationNode) {
         // 计算子分支的起始位置
         const explorationNodeWidth = getNodeDisplayWidth(explorationNode); // 使用显示宽度，避免展开时影响布局
-        // 子分支应该基于探索节点的基础宽度，不包括面板宽度
-        const childStartX = explorationNode.pos.x + explorationNodeWidth + 20; // 进一步减小探索节点和子分支之间的间距 - 从40缩小到20
+        // 子分支应该基于探索节点的基础宽度，使用固定间距确保探索节点状态变化时不影响子分支位置
+        const childStartX = explorationNode.pos.x + explorationNodeWidth + 80; // 使用固定间距80px，确保探索节点状态变化时不影响子分支位置
         const childStartY = explorationNode.pos.y;
 
         // 计算子分支的垂直分布 - 确保子分支节点也在同一水平线上
@@ -507,15 +530,30 @@ const smartRelayout = (branch, changedNodeId) => {
       
       if (prevNode && prevNode.pos && typeof prevNode.pos.x === 'number') {
         const prevNodeWidth = getNodeDisplayWidth(prevNode); // 使用实时显示宽度
-        const dynamicGap = calculateDynamicGap(prevNode, i - 1, branchNodes);
-        const newX = prevNode.pos.x + prevNodeWidth + dynamicGap;
+        
+        // 使用与主布局算法一致的固定间距计算
+        const nextNode = branchNodes[i + 1];
+        const isPrevExploration = prevNode.type === NODE_TYPES.EXPLORATION || prevNode.explorationData?.isExplorationNode;
+        const isCurrentExploration = node.type === NODE_TYPES.EXPLORATION || node.explorationData?.isExplorationNode;
+        
+        // 根据节点类型确定固定间距
+        let fixedGap;
+        if (isPrevExploration && isCurrentExploration) {
+          fixedGap = 60; // 两个探索节点之间
+        } else if (isPrevExploration || isCurrentExploration) {
+          fixedGap = 80; // 探索节点与分镜节点之间
+        } else {
+          fixedGap = 50; // 两个分镜节点之间
+        }
+        
+        const newX = prevNode.pos.x + prevNodeWidth + fixedGap;
         
         console.log('🔧 计算节点位置:', {
           nodeId: node.id,
           prevNodeId: prevNode.id,
           prevNodeState: prevNode.state,
           prevNodeWidth,
-          dynamicGap,
+          fixedGap,
           oldX: node.pos.x,
           newX
         });

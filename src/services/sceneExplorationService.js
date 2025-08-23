@@ -1,6 +1,7 @@
 import axios from 'axios';
+import API_CONFIG from '../config/apiConfig';
 
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
+const COZE_API_BASE = API_CONFIG.BASE_URL;
 
 /**
  * 情景探索服务 - 调用情景探索bot生成反思气泡和预测分镜
@@ -67,7 +68,7 @@ export const generateSceneExploration = async (explorationData) => {
     console.log('    - emotion:', structuredData.keyword_bubbles.emotion);
     
     // 调用情景探索bot
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, requestData);
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, requestData);
     
     console.log('📋 情景探索bot API初始响应:', response.data);
     
@@ -128,7 +129,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
       console.log(`⏳ 第${attempt}次检查任务状态...`);
       
       // 检查任务状态
-      const statusResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/retrieve`, {
+      const statusResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: { chat_id: chatId, conversation_id: conversationId }
       });
       
@@ -139,7 +140,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
           console.log('✅ 任务已完成，获取结果...');
           
           // 获取消息列表
-          const messageResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/message/list`, {
+          const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
             params: { conversation_id: conversationId, chat_id: chatId }
           });
           

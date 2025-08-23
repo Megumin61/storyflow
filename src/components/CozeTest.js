@@ -26,6 +26,7 @@ import {
   CompassOutlined,
   PictureOutlined
 } from '@ant-design/icons';
+import API_CONFIG from '../config/apiConfig';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -71,11 +72,11 @@ const AGENTS = {
 };
 
 const CozeTest = ({ onClose }) => {
-  // API配置
-  const COZE_API_URL = '/api/coze/chat'; // 使用相对路径，自动指向当前域名
-  const COZE_RETRIEVE_URL = '/api/coze/chat/retrieve';
-  const COZE_MESSAGE_LIST_URL = '/api/coze/chat/message/list';
-  const COZE_HEALTH_URL = '/api/coze/health';
+  // API配置 - 使用统一配置
+  const COZE_API_URL = API_CONFIG.COZE.CHAT_URL;
+  const COZE_RETRIEVE_URL = API_CONFIG.COZE.RETRIEVE_URL;
+  const COZE_MESSAGE_LIST_URL = API_CONFIG.COZE.MESSAGE_LIST_URL;
+  const COZE_HEALTH_URL = API_CONFIG.COZE.HEALTH_URL;
   
   // 状态管理
   const [selectedAgent, setSelectedAgent] = useState('7537689196866158618'); // 默认选择第一个agent

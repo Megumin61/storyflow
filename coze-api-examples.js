@@ -7,7 +7,7 @@ const axios = require('axios');
 
 // 配置信息
 const COZE_API_BASE = 'https://api.coze.cn/v3';
-const PROXY_BASE = 'http://localhost:3003/api/coze'; // 通过代理服务器
+const PROXY_BASE = '/api/coze'; // 通过代理服务器
 const BOT_ID = '7537689196866158618';
 const API_KEY = 'pat_jh83evgpcgz12NkqIbVDLqKp1KaBxK88ypjoI1rR9hjXwW4aKSSUKg9C8NPBA4q1';
 

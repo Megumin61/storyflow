@@ -1,8 +1,9 @@
 // 引入必要的库
 import axios from 'axios';
+import API_CONFIG from '../config/apiConfig';
 
 // 配置
-const COZE_API_BASE = ''; // 使用相对路径
+const COZE_API_BASE = API_CONFIG.BASE_URL;
 
 /**
  * 等待任务完成并获取结果
@@ -20,7 +21,7 @@ const waitForTaskCompletion = async (chatId, conversationId, maxWaitTime = 60000
       console.log(`⏳ 等待任务完成，聊天ID: ${chatId}, 对话ID: ${conversationId}`);
       
       // 使用本地封装的API接口获取任务状态
-      const response = await axios.get(`${COZE_API_BASE}/api/coze/chat/retrieve`, {
+      const response = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: {
           chat_id: chatId,
           conversation_id: conversationId
@@ -35,7 +36,7 @@ const waitForTaskCompletion = async (chatId, conversationId, maxWaitTime = 60000
         console.log('✅ 任务完成，获取结果:', taskData);
         
         // 获取消息列表
-        const messageResponse = await axios.get(`${COZE_API_BASE}/api/coze/chat/message/list`, {
+        const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
           params: {
             conversation_id: conversationId,
             chat_id: chatId
@@ -86,11 +87,11 @@ export const generatePersona = async (userData) => {
     console.log('🚀 开始生成用户画像:', userData);
     
     // 直接发送数据到Coze API，不构造提示词
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, {
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, {
       user_id: `persona_user_${Date.now()}`,
       query: JSON.stringify(userData, null, 2),
       stream: false,
-      bot_id: '7537689196866158618' // 使用专门的用户画像生成Bot
+      bot_id: API_CONFIG.COZE.BOTS.DEFAULT // 使用专门的用户画像生成Bot
     });
     
     console.log('📋 Coze API初始响应:', response.data);
@@ -150,7 +151,7 @@ export const generateStory = async (storyData) => {
     console.log('🚀 开始生成故事内容:', storyData);
     
     // 直接发送数据到Coze API，不构造提示词
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, {
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, {
       user_id: `story_user_${Date.now()}`,
       query: JSON.stringify(storyData, null, 2),
       stream: false,
@@ -211,7 +212,7 @@ export const analyzeContent = async (contentData) => {
     console.log('🚀 开始分析内容:', contentData);
     
     // 直接发送数据到Coze API，不构造提示词
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, {
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, {
       user_id: `analysis_user_${Date.now()}`,
       query: JSON.stringify(contentData, null, 2),
       stream: false,
@@ -276,7 +277,7 @@ export const generateStoryScript = async (storyData) => {
     console.log('🚀 开始生成故事脚本，数据:', storyData);
     
     // 直接发送数据到Coze API，不构造提示词
-    const response = await axios.post(`${COZE_API_BASE}/api/coze/chat`, {
+    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, {
       user_id: `story_script_user_${Date.now()}`,
       query: JSON.stringify(storyData, null, 2),
       stream: false,
