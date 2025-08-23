@@ -4,15 +4,15 @@
 const isDevelopment = process.env.NODE_ENV === 'development';
 
 // 判断是否为Vercel部署环境
-const isVercel = process.env.VERCEL === '1';
+const isVercel = process.env.VERCEL === '1' || window.location.hostname.includes('vercel.app');
 
 // 获取API基础URL
 const getApiBaseUrl = () => {
-  if (isDevelopment) {
-    // 开发环境：使用独立的API服务器
+  if (isDevelopment && !isVercel) {
+    // 本地开发环境：使用独立的API服务器
     return 'http://localhost:3003';
   } else {
-    // 生产环境：使用相对路径，Vercel会自动路由到API函数
+    // 生产环境或Vercel部署：使用相对路径，Vercel会自动路由到API函数
     return '';
   }
 };
