@@ -1,8 +1,0 @@
-{
-  "name": "storyflow-api",
-  "version": "1.0.0",
-  "description": "Storyflow API Functions for Vercel",
-  "dependencies": {
-    "axios": "^1.6.0"
-  }
-} 
