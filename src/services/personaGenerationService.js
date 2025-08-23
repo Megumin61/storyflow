@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 // 配置
-const COZE_API_BASE = 'http://localhost:3003'; // 使用本地封装的API服务
+const COZE_API_BASE = ''; // 使用相对路径
 
 /**
  * 等待任务完成并获取结果

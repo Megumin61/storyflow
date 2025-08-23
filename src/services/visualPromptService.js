@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // 配置
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || 'http://localhost:3003'; // 修复API路径
+const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
 const VISUAL_PROMPT_BOT_ID = '7526396752845963291'; // 画面提示词生成bot ID
 
 /**

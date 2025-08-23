@@ -1,5 +1,5 @@
 // 访谈提取与画像建模Agent API服务
-const API_BASE_URL = 'http://localhost:3003/api/coze';
+const API_BASE_URL = '/api/coze';
 
 /**
  * 调用访谈提取与画像建模Agent

@@ -71,11 +71,11 @@ const AGENTS = {
 };
 
 const CozeTest = ({ onClose }) => {
-  // Coze API配置 - 使用本地代理服务器解决跨域问题
-  const COZE_API_URL = 'http://localhost:3003/api/coze/chat'; // 通过本地调试代理服务器
-  const COZE_RETRIEVE_URL = 'http://localhost:3003/api/coze/chat/retrieve';
-  const COZE_MESSAGE_LIST_URL = 'http://localhost:3003/api/coze/chat/message/list';
-  const COZE_HEALTH_URL = 'http://localhost:3003/api/coze/health';
+  // API配置
+  const COZE_API_URL = '/api/coze/chat'; // 使用相对路径，自动指向当前域名
+  const COZE_RETRIEVE_URL = '/api/coze/chat/retrieve';
+  const COZE_MESSAGE_LIST_URL = '/api/coze/chat/message/list';
+  const COZE_HEALTH_URL = '/api/coze/health';
   
   // 状态管理
   const [selectedAgent, setSelectedAgent] = useState('7537689196866158618'); // 默认选择第一个agent

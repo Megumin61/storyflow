@@ -198,7 +198,7 @@ export const exampleErrorHandling = async () => {
       }
     };
 
-    const response = await fetch('http://localhost:3003/api/coze/function', {
+    const response = await fetch('/api/coze/function', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(invalidData)

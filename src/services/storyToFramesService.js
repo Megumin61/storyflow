@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || 'http://localhost:3003';
+const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
 
 /**
  * 将故事脚本拆分成5个分镜节点

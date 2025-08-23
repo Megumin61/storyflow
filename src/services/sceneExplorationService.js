@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || 'http://localhost:3003';
+const COZE_API_BASE = process.env.REACT_APP_COZE_API_BASE || ''; // 使用相对路径
 
 /**
  * 情景探索服务 - 调用情景探索bot生成反思气泡和预测分镜

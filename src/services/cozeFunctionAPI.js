@@ -3,7 +3,7 @@
  * 提供统一的接口来调用后端的各种AI功能
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3003/api/coze';
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || '/api/coze';
 
 /**
  * 重试机制包装器
