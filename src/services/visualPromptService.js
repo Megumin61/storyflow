@@ -1,8 +1,25 @@
 import axios from 'axios';
 import API_CONFIG from '../config/apiConfig';
 
+// 动态获取API基础URL的函数
+const getApiBaseUrl = () => {
+  // 判断是否为开发环境
+  const isDevelopment = process.env.NODE_ENV === 'development';
+  
+  // 判断是否为Vercel部署环境
+  const isVercel = process.env.VERCEL === '1' || 
+                   (typeof window !== 'undefined' && window.location.hostname.includes('vercel.app'));
+  
+  if (isDevelopment && !isVercel) {
+    // 本地开发环境：使用独立的API服务器
+    return 'http://localhost:3003';
+  } else {
+    // 生产环境或Vercel部署：使用相对路径，Vercel会自动路由到API函数
+    return '';
+  }
+};
+
 // 配置
-const COZE_API_BASE = API_CONFIG.BASE_URL;
 const VISUAL_PROMPT_BOT_ID = '7526396752845963291'; // 画面提示词生成bot ID
 
 /**
@@ -72,7 +89,7 @@ export const generateVisualPrompt = async (visualPromptData) => {
     console.log('  - bubbles:', structuredData.bubbles);
     
     // 调用画面提示词生成bot
-    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, requestData);
+    const response = await axios.post(`${getApiBaseUrl()}${API_CONFIG.COZE.CHAT_URL}`, requestData);
     
     console.log('📋 画面提示词生成bot API初始响应:', response.data);
     
@@ -133,7 +150,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
       console.log(`⏳ 第 ${attempt} 次尝试获取结果...`);
       
       // 调用retrieve API获取对话详情
-      const retrieveResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
+      const retrieveResponse = await axios.get(`${getApiBaseUrl()}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: { chat_id: chatId, conversation_id: conversationId }
       });
       
@@ -146,7 +163,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
           console.log('✅ 任务完成，获取消息列表');
           
           // 获取消息列表
-                  const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
+                  const messageResponse = await axios.get(`${getApiBaseUrl()}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
           params: { conversation_id: conversationId, chat_id: chatId }
         });
           

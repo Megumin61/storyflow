@@ -1,7 +1,24 @@
+// 引入必要的库
 import axios from 'axios';
 import API_CONFIG from '../config/apiConfig';
 
-const COZE_API_BASE = API_CONFIG.BASE_URL;
+// 动态获取API基础URL的函数
+const getApiBaseUrl = () => {
+  // 判断是否为开发环境
+  const isDevelopment = process.env.NODE_ENV === 'development';
+  
+  // 判断是否为Vercel部署环境
+  const isVercel = process.env.VERCEL === '1' || 
+                   (typeof window !== 'undefined' && window.location.hostname.includes('vercel.app'));
+  
+  if (isDevelopment && !isVercel) {
+    // 本地开发环境：使用独立的API服务器
+    return 'http://localhost:3003';
+  } else {
+    // 生产环境或Vercel部署：使用相对路径，Vercel会自动路由到API函数
+    return '';
+  }
+};
 
 /**
  * 情景探索服务 - 调用情景探索bot生成反思气泡和预测分镜
@@ -68,7 +85,7 @@ export const generateSceneExploration = async (explorationData) => {
     console.log('    - emotion:', structuredData.keyword_bubbles.emotion);
     
     // 调用情景探索bot
-    const response = await axios.post(`${COZE_API_BASE}${API_CONFIG.COZE.CHAT_URL}`, requestData);
+    const response = await axios.post(`${getApiBaseUrl()}${API_CONFIG.COZE.CHAT_URL}`, requestData);
     
     console.log('📋 情景探索bot API初始响应:', response.data);
     
@@ -129,7 +146,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
       console.log(`⏳ 第${attempt}次检查任务状态...`);
       
       // 检查任务状态
-      const statusResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.RETRIEVE_URL}`, {
+      const statusResponse = await axios.get(`${getApiBaseUrl()}${API_CONFIG.COZE.RETRIEVE_URL}`, {
         params: { chat_id: chatId, conversation_id: conversationId }
       });
       
@@ -140,7 +157,7 @@ const waitForTaskCompletion = async (chatId, conversationId) => {
           console.log('✅ 任务已完成，获取结果...');
           
           // 获取消息列表
-          const messageResponse = await axios.get(`${COZE_API_BASE}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
+          const messageResponse = await axios.get(`${getApiBaseUrl()}${API_CONFIG.COZE.MESSAGE_LIST_URL}`, {
             params: { conversation_id: conversationId, chat_id: chatId }
           });
           
